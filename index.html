@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Alex 提供資料整理服務：簡報整理 NT$500 起，另有 Excel 自動化、一頁儀表板與打包一案 NT$3,500–5,000 方案。寄信至 chengpo2004@gmail.com 詢問。">
+<link rel="icon" href="data:,">
+<title>Alex 資料整理服務｜資料整理 NT$500 起</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f9ff; --surface:#ffffff; --surface2:#e4efff; --ink:#15243e; --muted:#52657c;
+  --line:#cfdff0; --plum:#0b63e5; --plum-deep:#0b63e5; --rose:#d93a14; --gold:#b97a00;
+  --panel:#ffd93b; --panel-ink:#15243e; --coral:#ff5a36; --teal:#00a08a; --sky:#e1efff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.18;margin:0;font-weight:900}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:13px 28px;border-radius:4px;font-weight:900;text-decoration:none;font-size:1rem;border:1.5px solid var(--ink);cursor:pointer;letter-spacing:.02em}
+.btn .arr{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.btn-primary{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1.5px solid var(--ink);padding:64px 0 0;background:linear-gradient(180deg,#e3f0ff 0%,#f4f9ff 78%)}
+.hero::after{content:"整";position:absolute;right:-.12em;top:-.28em;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(300px,44vw,560px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--rose);opacity:.28;pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr);gap:56px;align-items:start}
+.status{display:flex;align-items:center;gap:10px;font-size:.92rem;font-weight:700;letter-spacing:.06em}
+.dot{width:9px;height:9px;border-radius:50%;background:#00a08a;flex:none}
+.status .sep{color:var(--line)}
+.status .who{color:var(--muted);font-weight:500;letter-spacing:0}
+.hero h1{font-size:clamp(2.9rem,7.6vw,5.4rem);letter-spacing:.01em;margin:26px 0 0}
+.hero h1 .thin{display:block;font-weight:600;color:var(--muted);font-size:.52em;letter-spacing:.14em;margin-bottom:14px}
+.hero h1 .amt-line{color:var(--plum);white-space:nowrap}
+.hero h1 .amt-line small{font-size:.42em;font-weight:700;letter-spacing:.04em}
+.lede{font-size:clamp(1.02rem,2.4vw,1.16rem);color:var(--muted);max-width:33em;margin-top:26px}
+.lede b{color:var(--ink)}
+/* price block */
+.price-block{background:var(--panel);color:var(--panel-ink);padding:34px 32px 30px;position:relative}
+.price-block{border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--sky)}
+.price-block::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--coral)}
+.price-block .pb-label{font-size:.9rem;font-weight:700;letter-spacing:.18em;opacity:.75}
+.price-block .pb-amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(1.85rem,4.6vw,2.65rem);line-height:1.15;white-space:nowrap;margin:10px 0 4px}
+.price-block .pb-amt small{font-size:.42em;font-family:"Noto Sans TC",sans-serif;font-weight:700;opacity:.8}
+.price-block ul{list-style:none;margin:20px 0 26px;padding:18px 0 0;border-top:1.5px solid rgba(21,36,62,.35)}
+.price-block li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-weight:700}
+.price-block li span{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:.85rem;opacity:.65}
+.price-block .btn{width:100%;background:var(--ink);border-color:var(--ink);color:#fff}
+.price-block .pb-note{font-size:.88rem;opacity:.75;margin-top:16px;line-height:1.6}
+.price-block .pb-note{opacity:.88}
+.price-block .pb-note b{opacity:1;color:var(--ink)}
+/* hero index strip */
+.index-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid var(--line)}
+.index-strip a{display:flex;align-items:baseline;gap:14px;padding:20px 8px 22px;text-decoration:none;border-left:1px solid var(--line)}
+.index-strip a:first-child{border-left:0;padding-left:0}
+.index-strip .n{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--rose);font-weight:600}
+.index-strip .t{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.12rem}
+.index-strip .a{margin-left:auto;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+.index-strip a:hover .t{color:var(--plum)}
+@media(max-width:880px){
+  .hero{padding-top:40px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .index-strip{grid-template-columns:1fr;margin-top:44px}
+  .index-strip a{border-left:0;border-top:1px solid var(--line);padding:16px 0}
+  .index-strip a:first-child{border-top:0}
+}
+
+/* ---------- sections ---------- */
+section{padding:84px 0 8px}
+.sec-head{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;align-items:start;margin-bottom:44px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:.95rem;font-weight:600;color:var(--rose);border-top:2.5px solid var(--ink);padding-top:10px}
+.sec-head h2{font-size:clamp(1.8rem,4.6vw,2.7rem)}
+.sec-head p{color:var(--muted);margin-top:12px;max-width:42em}
+.sec-head p b{color:var(--ink)}
+@media(max-width:640px){section{padding-top:60px}.sec-head{grid-template-columns:1fr;gap:10px}.sec-head .no{border-top:0;padding-top:0}}
+
+/* package banner (below hero) */
+.package{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;background:var(--sky);border:1.5px solid var(--ink);box-shadow:8px 8px 0 #ffe45c;padding:30px 34px;margin-bottom:14px;position:relative}
+.package::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--coral)}
+.package .pk-label{font-size:.9rem;font-weight:700;letter-spacing:.18em;color:var(--muted)}
+.package .pk-amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.15;white-space:nowrap;color:var(--ink)}
+.package .pk-amt small{font-size:.42em;font-family:"Noto Sans TC",sans-serif;font-weight:700;opacity:.8}
+.package p{color:var(--muted);max-width:30em;flex:1 1 260px}
+.package p b{color:var(--ink)}
+.package .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:640px){.package{padding:26px 24px;box-shadow:5px 5px 0 #ffe45c}.package .btn{width:100%}}
+
+/* services as editorial rows */
+.svc{display:grid;grid-template-columns:88px minmax(0,1fr) 220px;gap:24px;padding:36px 0;border-top:1px solid var(--line);align-items:start}
+.svc:last-of-type{border-bottom:1px solid var(--line)}
+.svc .no{font-family:"Noto Serif TC",serif;font-weight:900;font-size:2rem;color:var(--rose);line-height:1.1}
+.svc h3{font-size:clamp(1.35rem,3vw,1.7rem)}
+.svc .desc{color:var(--muted);margin:10px 0 14px;max-width:36em}
+.tags{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:700}
+.tags li::before{content:"— ";color:var(--rose);font-family:"IBM Plex Mono",monospace}
+.svc .price{text-align:right}
+.svc .price .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.7rem;color:var(--plum);white-space:nowrap;line-height:1.2}
+.svc .price .unit{display:block;font-size:.86rem;color:var(--muted);font-weight:700;margin-top:2px}
+.svc .price .meta{display:block;font-size:.88rem;color:var(--muted);margin:8px 0 16px}
+.svc .order{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border:1.5px solid var(--ink);border-radius:4px;font-weight:900;text-decoration:none;font-size:.94rem}
+.svc .order:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+@media(max-width:820px){
+  .svc{grid-template-columns:1fr;gap:12px;padding:30px 0}
+  .svc .no{font-size:1.3rem}
+  .svc .price{text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .svc .price .meta{margin:0}
+}
+
+/* demo specimens */
+.demo-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.demo{margin:0}
+.demo:nth-child(2){margin-top:72px}
+.demo figcaption{font-size:.9rem;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.demo figcaption b{color:var(--ink)}
+.demo figcaption .mono{color:var(--rose);font-size:.82rem;margin-right:10px}
+.slide{background:var(--plum-deep);padding:34px;color:#fff;aspect-ratio:16/10;display:flex;flex-direction:column}
+.slide .k{font-size:.8rem;font-weight:700;letter-spacing:.2em;opacity:.7}
+.slide .t{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.4;margin:14px 0 auto}
+.slide .row{display:flex;gap:34px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
+.slide .stat b{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.65rem;display:block;line-height:1.15}
+.slide .stat span{font-size:.8rem;opacity:.8}
+.dash{background:var(--surface);border:1.5px solid var(--ink);padding:26px;aspect-ratio:16/10;display:flex;flex-direction:column}
+.dash .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dash .top b{font-family:"Noto Serif TC",serif;font-size:1.05rem}
+.dash .top span{font-size:.8rem;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.dash svg{width:100%;flex:1;margin-top:12px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:58px;margin-top:8px;border-bottom:1.5px solid var(--ink)}
+.bars i{flex:1;background:var(--teal);opacity:.9}
+.bars i:last-child{background:var(--coral)}
+@media(max-width:880px){.demo-grid{grid-template-columns:1fr}.demo:nth-child(2){margin-top:0}}
+
+/* estimator */
+.estimator{background:var(--sky);color:var(--ink);border:1.5px solid var(--ink);box-shadow:8px 8px 0 #ffe45c;padding:48px;margin-top:8px;position:relative}
+.estimator::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--coral)}
+.estimator h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+.estimator .sub{color:var(--muted);margin:12px 0 30px;max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--plum);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.pages{margin-top:28px;display:none;max-width:480px}
+.pages.show{display:block}
+.pages label{font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.pages label span{font-family:"IBM Plex Mono",monospace}
+.pages input[type=range]{width:100%;min-height:44px;accent-color:var(--coral)}
+.est-out{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:34px;border-top:1.5px solid rgba(21,36,62,.25);padding-top:30px}
+.est-out .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:clamp(1.9rem,5.4vw,2.7rem);line-height:1.1;white-space:nowrap}
+.est-out .amt small{font-size:.4em;font-family:"Noto Sans TC",sans-serif;font-weight:700;opacity:.8}
+.est-out .btn{background:#e0401a;border-color:var(--ink);color:#fff}
+.est-note{font-size:.9rem;color:var(--muted);margin-top:20px;max-width:46em}
+@media(max-width:640px){.estimator{padding:34px 24px;box-shadow:5px 5px 0 #ffe45c}.price-block{box-shadow:5px 5px 0 var(--sky)}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px;list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{border-top:2.5px solid var(--ink);padding-top:18px}
+.steps li::before{counter-increment:step;content:"0" counter(step);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.95rem;color:var(--rose);display:block;margin-bottom:12px}
+.steps b{display:block;font-family:"Noto Serif TC",serif;font-size:1.18rem;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:.96rem}
+@media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr;gap:32px}}
+
+/* boundaries + faq */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:880px){.two{grid-template-columns:1fr;gap:44px}}
+.panel h3{font-size:1.4rem;border-top:2.5px solid var(--ink);padding-top:18px;margin-bottom:8px}
+.panel ul{margin:0;padding:0;list-style:none;color:var(--muted)}
+.panel li{padding:14px 0;border-bottom:1px solid var(--line)}
+.panel li b{color:var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:900;min-height:52px;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-family:"IBM Plex Mono",monospace;font-weight:400;color:var(--rose);font-size:1.2rem}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 18px;max-width:36em}
+
+/* final */
+.final{padding:110px 0 96px;border-top:1.5px solid var(--ink);margin-top:84px}
+.final h2{font-size:clamp(2.1rem,6vw,3.8rem);max-width:13em}
+.final h2 em{font-style:normal;color:var(--plum)}
+.final p{color:var(--muted);max-width:36em;margin:22px 0 34px;font-size:1.05rem}
+.final p b{color:var(--ink)}
+.mail-line{margin-top:22px;font-size:.98rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mail-line .mono{color:var(--ink);font-size:1.02rem}
+.mail-line button{min-height:44px;padding:8px 18px;border-radius:4px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{font-family:"IBM Plex Mono",monospace}
+.copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-size:.9rem}
+.copy-mail{min-height:44px;max-width:100%;padding:8px 16px;border-radius:4px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;white-space:normal;text-align:left}
+.copy-mail .mono{font-weight:500;font-size:.92em;word-break:break-all}
+.price-block .copy-row{color:var(--panel-ink)}
+.package .copy-row{flex:1 1 100%;margin-top:2px;color:var(--muted)}
+.estimator .copy-row{color:var(--muted)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* inquiry modal (in-page compose, no popup dependency) */
+button.btn,button.order{font:inherit}
+button.order{background:#fff;color:var(--ink)}
+.footer-mail{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.inquiry-overlay{position:fixed;inset:0;z-index:50;background:rgba(21,36,62,.55);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.inquiry-overlay.open{display:flex}
+.inquiry-card{background:#fff;color:var(--ink);width:min(640px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--panel);padding:28px 28px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.inquiry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+.inquiry-head h2{font-size:1.55rem}
+.inquiry-close{flex:none;width:44px;height:44px;border:1.5px solid var(--ink);background:#fff;border-radius:4px;font-size:1.2rem;cursor:pointer;line-height:1}
+.inquiry-sub{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.inquiry-form{display:grid;gap:12px}
+.inquiry-form label{font-weight:900;font-size:.95rem;display:grid;gap:6px}
+.inquiry-form input,.inquiry-form textarea{font:inherit;font-weight:400;width:100%;border:1.5px solid var(--line);border-radius:4px;padding:9px 12px;background:#fff;color:var(--ink)}
+.inquiry-form textarea{min-height:84px;resize:vertical}
+.inquiry-form input[readonly]{background:var(--sky);font-weight:900;border-color:var(--ink)}
+.inquiry-row{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.inquiry-actions{display:grid;gap:8px;margin-top:16px}
+.inquiry-actions .btn{width:100%;min-height:48px;padding:10px 16px}
+.inquiry-actions .btn-send{background:#e0401a;border-color:var(--ink);color:#fff}
+.inquiry-actions .btn-send:disabled{opacity:.65;cursor:wait;transform:none}
+.inquiry-actions .btn-copy{background:#fff;color:var(--ink)}
+.inquiry-actions .btn-mailbox{background:#fff;color:var(--ink)}
+.inquiry-note{color:var(--muted);font-size:.92rem;margin-top:16px;line-height:1.6}
+.inquiry-note b{color:var(--ink)}
+.inquiry-status{min-height:1.6em;font-weight:900;color:var(--teal);margin-top:10px}
+.inquiry-status.error{color:var(--rose)}
+.inquiry-form .req{color:var(--rose)}
+@media(min-width:641px){.inquiry-overlay{align-items:center}}
+@media(max-width:560px){.inquiry-overlay{padding:10px}.inquiry-card{padding:22px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:5px 5px 0 var(--panel)}.inquiry-row{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>現在開放接案<span class="sep" aria-hidden="true">/</span><span class="who">Alex・資料整理服務</span></p>
+        <h1><span class="thin">資料整理轉簡報・Excel 自動化・一頁儀表板</span>資料整理<br><span class="amt-line">NT$500<small> 起</small></span></h1>
+        <p class="lede">雜亂的資料，整理成一眼看懂。我是 Alex，專門把散亂的檔案與數字整理成能直接用的成果。<b>簡報整理 NT$500 起</b>，先從小範圍開始也可以；需要 Excel 自動化或一頁儀表板，下方有打包方案。報價與交期在開始前就講明，不拖、不灌水。</p>
+      </div>
+      <div class="price-block">
+        <p class="pb-label">簡報整理・起價</p>
+        <p class="pb-amt">NT$500<small> 起</small></p>
+        <ul>
+          <li>資料整理轉簡報<span>NT$500 起</span></li>
+          <li>Excel 自動化<span>NT$3,500 起</span></li>
+          <li>一頁儀表板<span>NT$2,000 起</span></li>
+        </ul>
+        <button type="button" class="btn inquiry-open" data-plan="資料整理" data-price="NT$500 起">寄信詢問 NT$500 起<span class="arr" aria-hidden="true">→</span></button>
+        <p class="pb-note">寄到 <b>chengpo2004@gmail.com</b>，<b>1 天內</b>回覆報價與交期。打包一案 NT$3,500–5,000 的方案在下方。付款方式：匯款，細節確認案件後提供。</p>
+        <p class="copy-row"><span>按下詢問會在這一頁開啟表單，填好後按「直接寄送詢問」就會寄到我的信箱；也可以複製信箱自己寄：</span><button type="button" class="copy-mail">複製信箱 <span class="mono">chengpo2004@gmail.com</span></button></p>
+      </div>
+    </div>
+
+    <nav class="index-strip" aria-label="服務內容速覽">
+      <a href="#svc-slides"><span class="n">01</span><span class="t">資料整理轉簡報</span><span class="a" aria-hidden="true">↓</span></a>
+      <a href="#svc-excel"><span class="n">02</span><span class="t">Excel 自動化</span><span class="a" aria-hidden="true">↓</span></a>
+      <a href="#svc-web"><span class="n">03</span><span class="t">一頁儀表板</span><span class="a" aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="services" aria-labelledby="services-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">01 / 服務</span>
+      <div>
+        <h2 id="services-h">打包方案與單項參考</h2>
+        <p>先以<b>簡報整理 NT$500 起</b>小額開始；需要完整交付，再選下方<b>打包一案 NT$3,500–5,000</b>。單項價格供參考，實際報價依資料量與複雜度在回信時一次講清，確認後才開始，不中途加價。</p>
+      </div>
+    </div>
+
+    <div class="package">
+      <div>
+        <p class="pk-label">打包方案・一案</p>
+        <p class="pk-amt">NT$3,500–5,000 <small>／案</small></p>
+      </div>
+      <p><b>簡報＋Excel＋一頁儀表板，依需求組合。</b>適合要一次把資料整理、報表自動化和成果頁面都做完的案子，範圍與交期在回信時一次講清。</p>
+      <button type="button" class="btn inquiry-open" data-plan="打包一案" data-price="NT$3,500–5,000">詢問打包方案<span class="arr" aria-hidden="true">→</span></button>
+      <p class="copy-row"><span>按下詢問會在這一頁開啟表單，填好後按「直接寄送詢問」就會寄到我的信箱；也可以複製信箱自己寄：</span><button type="button" class="copy-mail">複製信箱 <span class="mono">chengpo2004@gmail.com</span></button></p>
+    </div>
+
+    <article class="svc" id="svc-slides">
+      <div class="no" aria-hidden="true">一</div>
+      <div>
+        <h3>資料整理轉簡報</h3>
+        <p class="desc">把雜亂資料、長報告、會議逐字稿，整理成主管一眼看懂的簡報：先結論、再證據，數字有出處、圖表說人話。</p>
+        <ul class="tags"><li>含 1 次修改</li><li>3 天交付</li><li>附講稿重點</li></ul>
+      </div>
+      <div class="price">
+        <span class="amt">NT$500</span><span class="unit">起・單項參考</span>
+        <span class="meta">8 頁內 NT$3,500 起</span>
+        <button type="button" class="order inquiry-open" data-plan="資料整理轉簡報" data-price="NT$500 起">詢問這項</button>
+      </div>
+    </article>
+
+    <article class="svc" id="svc-excel">
+      <div class="no" aria-hidden="true">二</div>
+      <div>
+        <h3>Excel／試算表自動化</h3>
+        <p class="desc">每個月手動貼來貼去的報表，交給公式和自動化流程：報表整理、對帳、批次處理、儀表板，之後你只要貼上新資料。</p>
+        <ul class="tags"><li>附操作說明</li><li>3 天交付</li><li>公式可追溯</li></ul>
+      </div>
+      <div class="price">
+        <span class="amt">NT$3,500</span><span class="unit">起・單項參考</span>
+        <span class="meta">依資料量與規則複雜度報價</span>
+        <button type="button" class="order inquiry-open" data-plan="Excel 自動化" data-price="NT$3,500 起">詢問這項</button>
+      </div>
+    </article>
+
+    <article class="svc" id="svc-web">
+      <div class="no" aria-hidden="true">三</div>
+      <div>
+        <h3>一頁網站／儀表板</h3>
+        <p class="desc">活動頁、產品介紹頁、數據儀表板：一頁講完一件事，手機和電腦都好讀，價格與行動按鈕放在最前面。</p>
+        <ul class="tags"><li>2 天交初稿</li><li>手機好讀</li><li>含文案排版</li></ul>
+      </div>
+      <div class="price">
+        <span class="amt">NT$2,000</span><span class="unit">起・單項參考</span>
+        <span class="meta">初稿後依回饋調整</span>
+        <button type="button" class="order inquiry-open" data-plan="一頁儀表板" data-price="NT$2,000 起">詢問這項</button>
+      </div>
+    </article>
+
+    <article class="svc" id="svc-copy">
+      <div class="no" aria-hidden="true">四</div>
+      <div>
+        <h3>文案與摘要</h3>
+        <p class="desc">產品文案、會議摘要、一頁式決策摘要：把長內容壓成能直接用的版本，重點、待辦、決策分開寫，不漏不灌水。</p>
+        <ul class="tags"><li>繁體中文</li><li>台灣用語</li><li>可指定語氣</li></ul>
+      </div>
+      <div class="price">
+        <span class="amt">NT$1,500</span><span class="unit">起・單項參考</span>
+        <span class="meta">依篇幅與素材量報價</span>
+        <button type="button" class="order inquiry-open" data-plan="文案與摘要" data-price="NT$1,500 起">詢問這項</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">02 / 成果</span>
+      <div>
+        <h2 id="demo-h">成果長這樣</h2>
+        <p>下面是示範版面，數字為虛構示範數據，只用來呈現交付的樣子。</p>
+      </div>
+    </div>
+    <div class="demo-grid">
+      <figure class="demo">
+        <div class="slide" role="img" aria-label="示範簡報頁：標題與三個關鍵數字">
+          <span class="k">季度檢討・示範</span>
+          <p class="t">本季營收成長 18%，<br>主要來自回購客。</p>
+          <div class="row">
+            <div class="stat"><b>+18%</b><span>營收成長</span></div>
+            <div class="stat"><b>42%</b><span>回購占比</span></div>
+            <div class="stat"><b>-9%</b><span>獲客成本</span></div>
+          </div>
+        </div>
+        <figcaption><span class="mono">FIG.01</span><b>簡報：</b>一頁一個結論，數字放大、來源註明，主管不用翻附錄。</figcaption>
+      </figure>
+      <figure class="demo">
+        <div class="dash" role="img" aria-label="示範儀表板：折線圖與長條圖">
+          <div class="top"><b>每月訂單趨勢</b><span>DEMO</span></div>
+          <svg viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,88 45,76 90,80 135,58 180,62 225,40 270,34 320,18" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="320" cy="18" r="6" fill="#0b63e5"/>
+          </svg>
+          <div class="bars" aria-hidden="true">
+            <i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:63%"></i><i style="height:72%"></i><i style="height:92%"></i>
+          </div>
+        </div>
+        <figcaption><span class="mono">FIG.02</span><b>儀表板：</b>貼上新資料就更新，趨勢和異常一眼看到。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="est-h">
+  <div class="wrap">
+    <div class="estimator">
+      <h2 id="est-h">先看範圍，再寄信</h2>
+      <p class="sub">選你最需要的那一項：簡報整理 NT$500 起，其他項目依單項參考價。寄信時會自動帶入你的選擇，你只要補上需求和期限就好。</p>
+      <div class="chips" role="group" aria-label="選擇服務">
+        <button class="chip" type="button" data-svc="slides" aria-pressed="true">資料整理轉簡報</button>
+        <button class="chip" type="button" data-svc="excel" aria-pressed="false">Excel 自動化</button>
+        <button class="chip" type="button" data-svc="web" aria-pressed="false">一頁網站／儀表板</button>
+        <button class="chip" type="button" data-svc="copy" aria-pressed="false">文案與摘要</button>
+      </div>
+      <div class="pages show" id="pagesBox">
+        <label for="pages">預估簡報頁數 <span id="pagesVal">8 頁</span></label>
+        <input type="range" id="pages" min="4" max="30" step="1" value="8">
+      </div>
+      <div class="est-out">
+        <div class="amt" id="estAmt">NT$500 <small>起</small></div>
+        <button type="button" class="btn" id="estMail" data-plan="資料整理轉簡報" data-price="NT$500 起">帶著這個需求寄信<span class="arr" aria-hidden="true">→</span></button>
+      </div>
+      <p class="est-note">簡報整理 NT$500 起，8 頁內 NT$3,500 起；想一次做完，也可以選打包一案 NT$3,500–5,000，涵蓋簡報、Excel 自動化與一頁儀表板，依需求組合。正式報價會在回信時先講清，確認前不收費、不用先付款。</p>
+      <p class="copy-row"><span>按下詢問會在這一頁開啟表單，填好後按「直接寄送詢問」就會寄到我的信箱；也可以複製信箱自己寄：</span><button type="button" class="copy-mail">複製信箱 <span class="mono">chengpo2004@gmail.com</span></button></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="flow-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">03 / 流程</span>
+      <div>
+        <h2 id="flow-h">合作流程</h2>
+        <p>全程用信件往來，每一步都留下文字紀錄，報價、交期、修改次數先講明。</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>寄信說明需求</b><p>把目標、現有資料、希望交期寫給 chengpo2004@gmail.com，資料可先描述、確認後再傳。</p></li>
+      <li><b>1 天內回覆報價</b><p>回信給你總價、交期與交付內容；不合適就直接說，不會硬接。</p></li>
+      <li><b>確認後開始</b><p>你回覆確認，案件才成立；付款方式為匯款，細節在這時提供。</p></li>
+      <li><b>交付檔案</b><p>依約定交期寄出成品，簡報與試算表附上重點說明或操作說明。</p></li>
+      <li><b>修改</b><p>依約定次數修改（簡報含 1 次），改到符合確認過的需求為止。</p></li>
+      <li><b>收款結案</b><p>驗收後匯款結案，你的資料只用於該案件，不另作他用。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">04 / 邊界</span>
+      <div>
+        <h2 id="trust-h">信任與邊界</h2>
+        <p>能做的、不能做的，先寫在前面，合作方式一次講清楚。</p>
+      </div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>我不接的案子</h3>
+        <ul>
+          <li><b>不代寫作業與考試</b>——可以教你、陪你整理筆記，但不替你交作業。</li>
+          <li><b>不做投資建議</b>——可以整理公開資訊，不替你決定買賣。</li>
+          <li><b>不處理違法或個資買賣</b>——來路不明的名單、帳號、證件一律不碰。</li>
+          <li><b>本人親自溝通</b>——報價、交期與交付都由我直接與你確認，不轉手他人。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>常見問題</h3>
+        <details>
+          <summary>資料要怎麼給你？安全嗎？</summary>
+          <p>先寄信描述需求，確認接案後再傳檔案。客戶資料只用於該案件，不公開、不轉售、不拿去做其他用途；含敏感個資的檔案，建議先去識別化再傳。</p>
+        </details>
+        <details>
+          <summary>急件可以嗎？</summary>
+          <p>寄信時寫明期限，我會在回信時老實告訴你趕不趕得上、急件價格多少。做不到就直說，不會先答應再開天窗。</p>
+        </details>
+        <details>
+          <summary>價格會不會中途變貴？</summary>
+          <p>不會。報價在開始前確認，需求沒變就不加價；需求中途大幅增加，會先報新的價格、等你確認才繼續。</p>
+        </details>
+        <details>
+          <summary>怎麼付款？</summary>
+          <p>匯款，細節在確認案件後於信件中提供。這頁不放任何銀行帳號，避免被冒用。</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h">把那份一直拖著的資料，<em>寄給我吧。</em></h2>
+    <p>一封信寫清三件事就夠了：要做成什麼、手邊有什麼資料、希望什麼時候拿到。<b>簡報整理 NT$500 起</b>，也有打包一案 NT$3,500–5,000，1 天內回你報價與交期。</p>
+    <button type="button" class="btn btn-primary inquiry-open" data-plan="資料整理" data-price="NT$500 起">寄信給 Alex<span class="arr" aria-hidden="true">→</span></button>
+    <p class="mail-line"><span class="mono">chengpo2004@gmail.com</span><button type="button" class="copy-mail">複製信箱</button></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Alex・資料整理服務</span>
+    <span>聯絡：<button type="button" class="footer-mail inquiry-open" data-plan="資料整理" data-price="NT$500 起">chengpo2004@gmail.com</button></span>
+    <span>示範區塊數字為虛構示範數據</span>
+  </div>
+</footer>
+
+
+<div class="inquiry-overlay" id="inquiryOverlay" hidden>
+  <div class="inquiry-card" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" tabindex="-1" id="inquiryCard">
+    <div class="inquiry-head">
+      <h2 id="inquiryTitle">詢問表單</h2>
+      <button type="button" class="inquiry-close" id="inquiryClose" aria-label="關閉詢問表單">✕</button>
+    </div>
+    <p class="inquiry-sub">方案和價格已自動帶入，填好案件描述與聯絡方式，按「直接寄送詢問」就會寄到我信箱。</p>
+    <form class="inquiry-form" id="inquiryForm">
+      <div class="inquiry-row">
+        <label>方案<input type="text" id="inqPlan" aria-label="方案" readonly></label>
+        <label>價格<input type="text" id="inqPrice" aria-label="價格" readonly></label>
+      </div>
+      <label>案件描述 <span class="req" aria-hidden="true">＊</span><textarea id="inqDesc" aria-label="案件描述" required aria-required="true" placeholder="請描述您想整理的資料或需求，例如：官網商品資料想整理成好維護的 Excel 表"></textarea></label>
+      <label>資料形式<input type="text" id="inqFormat" aria-label="資料形式" placeholder="例如 Excel、PDF、圖片、文字"></label>
+      <div class="inquiry-row">
+        <label>希望交期<input type="text" id="inqDue" aria-label="希望交期" placeholder="例如 3 天內、12/20 前"></label>
+        <label>聯絡方式 <span class="req" aria-hidden="true">＊</span><input type="text" id="inqContact" aria-label="聯絡方式" required aria-required="true" placeholder="您的信箱或電話"></label>
+      </div>
+      <input type="text" id="inqHoney" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    </form>
+    <div class="inquiry-actions">
+      <button type="button" class="btn btn-send" id="inqSend">直接寄送詢問</button>
+      <button type="button" class="btn btn-copy" id="inqCopy">複製詢問內容</button>
+      <button type="button" class="btn btn-mailbox copy-mail">複製信箱 chengpo2004@gmail.com</button>
+    </div>
+    <p class="inquiry-status" id="inqStatus" aria-live="polite"></p>
+    <p class="inquiry-note">送出後我會盡快回覆報價與交期。若寄送失敗，可按「複製詢問內容」貼到信件，寄到 <b>chengpo2004@gmail.com</b> 就好。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var services={
+    slides:{name:"資料整理轉簡報",base:function(p){return p<=8?3500:3500+(p-8)*500;},detail:function(p){return "預估 "+p+" 頁";}},
+    excel:{name:"Excel 自動化",base:function(){return 3500;},detail:function(){return "報表整理／對帳／批次處理／儀表板";}},
+    web:{name:"一頁儀表板",base:function(){return 2000;},detail:function(){return "活動頁／產品介紹頁／數據儀表板";}},
+    copy:{name:"文案與摘要",base:function(){return 1500;},detail:function(){return "產品文案／會議摘要／決策摘要";}}
+  };
+  var current="slides";
+  var chips=document.querySelectorAll(".chip");
+  var pagesBox=document.getElementById("pagesBox");
+  var pages=document.getElementById("pages");
+  var pagesVal=document.getElementById("pagesVal");
+  var estAmt=document.getElementById("estAmt");
+  var estMail=document.getElementById("estMail");
+
+  function fmt(n){return "NT$"+n.toLocaleString("zh-TW");}
+  function update(){
+    var p=parseInt(pages.value,10);
+    var svc=services[current];
+    pagesVal.textContent=p+" 頁";
+    pagesBox.classList.toggle("show",current==="slides");
+    estAmt.innerHTML=current==="slides"?"NT$500 <small>起</small>":fmt(svc.base(p))+" <small>起</small>";
+    var price=current==="slides"?"NT$500 起":fmt(svc.base(p))+" 起";
+    var subject="服務詢問："+svc.name+"（"+price+"）";
+    var body="您好，我想詢問以下方案：\n方案："+svc.name+"（"+svc.detail(p)+"）\n價格："+price+"\n\n案件描述：（請描述您想整理的資料或需求）\n\n資料形式：（例如 Excel、PDF、圖片、文字）\n希望交期：\n聯絡方式：\n";
+    estMail.setAttribute("data-plan",svc.name+"（"+svc.detail(p)+"）");estMail.setAttribute("data-price",price);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      current=chip.getAttribute("data-svc");
+      chips.forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false");});
+      update();
+    });
+  });
+  pages.addEventListener("input",update);
+  update();
+
+  document.querySelectorAll(".copy-mail").forEach(function(copyBtn){
+    var label=copyBtn.innerHTML;
+    copyBtn.addEventListener("click",function(){
+      var done=function(){copyBtn.textContent="已複製 chengpo2004@gmail.com";setTimeout(function(){copyBtn.innerHTML=label;},2000);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText("chengpo2004@gmail.com").then(done,function(){copyBtn.textContent="chengpo2004@gmail.com";});
+      }else{
+        copyBtn.textContent="chengpo2004@gmail.com";
+      }
+    });
+  });
+
+  /* in-page inquiry form */
+  var overlay=document.getElementById("inquiryOverlay");
+  var card=document.getElementById("inquiryCard");
+  var inqPlan=document.getElementById("inqPlan");
+  var inqPrice=document.getElementById("inqPrice");
+  var inqDesc=document.getElementById("inqDesc");
+  var inqFormat=document.getElementById("inqFormat");
+  var inqDue=document.getElementById("inqDue");
+  var inqContact=document.getElementById("inqContact");
+  var inqHoney=document.getElementById("inqHoney");
+  var inqSend=document.getElementById("inqSend");
+  var inqStatus=document.getElementById("inqStatus");
+  var lastFocus=null;
+  function inquiryText(){
+    return "主旨：服務詢問："+inqPlan.value+"（"+inqPrice.value+"）\n"
+      +"方案："+inqPlan.value+"\n"
+      +"價格："+inqPrice.value+"\n\n"
+      +"案件描述："+inqDesc.value+"\n\n"
+      +"資料形式："+inqFormat.value+"\n"
+      +"希望交期："+inqDue.value+"\n"
+      +"聯絡方式："+inqContact.value+"\n";
+  }
+  function openInquiry(plan,price){
+    inqPlan.value=plan; inqPrice.value=price; inqStatus.textContent=""; inqStatus.className="inquiry-status";
+    inqSend.disabled=false; inqSend.textContent="直接寄送詢問";
+    lastFocus=document.activeElement;
+    overlay.hidden=false;
+    requestAnimationFrame(function(){overlay.classList.add("open");card.focus();});
+    document.body.style.overflow="hidden";
+  }
+  function closeInquiry(){
+    overlay.classList.remove("open"); overlay.hidden=true;
+    document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  document.querySelectorAll(".inquiry-open").forEach(function(btn){
+    btn.addEventListener("click",function(){openInquiry(btn.getAttribute("data-plan"),btn.getAttribute("data-price"));});
+  });
+  estMail.addEventListener("click",function(){openInquiry(estMail.getAttribute("data-plan"),estMail.getAttribute("data-price"));});
+  document.getElementById("inquiryClose").addEventListener("click",closeInquiry);
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closeInquiry();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!overlay.hidden)closeInquiry();});
+  function copyText(text,done){
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");done();}catch(e){inqStatus.textContent="複製失敗，請長按選取內容手動複製。";}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fallback);
+    }else{fallback();}
+  }
+  inqSend.addEventListener("click",function(){
+    if(!inqDesc.value.trim()){inqStatus.className="inquiry-status error";inqStatus.textContent="請先填寫案件描述。";inqDesc.focus();return;}
+    if(!inqContact.value.trim()){inqStatus.className="inquiry-status error";inqStatus.textContent="請先填寫聯絡方式，方便我回覆你。";inqContact.focus();return;}
+    inqSend.disabled=true; inqSend.textContent="寄送中…";
+    inqStatus.className="inquiry-status"; inqStatus.textContent="處理中，請稍候…";
+    fetch("https://formsubmit.co/ajax/chengpo2004@gmail.com",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        "方案":inqPlan.value,
+        "價格":inqPrice.value,
+        "案件描述":inqDesc.value,
+        "資料形式":inqFormat.value,
+        "希望交期":inqDue.value,
+        "聯絡方式":inqContact.value,
+        "_subject":"服務詢問："+inqPlan.value+"（"+inqPrice.value+"）",
+        "_template":"table",
+        "_honey":inqHoney.value
+      })
+    }).then(function(res){
+      return res.json().catch(function(){return {};}).then(function(data){
+        if(!res.ok||data.success===false||data.success==="false")throw new Error("send failed");
+        inqSend.textContent="已寄出";
+        inqStatus.className="inquiry-status";
+        inqStatus.textContent="✓ 已寄出，我會盡快回覆報價與交期。";
+      });
+    }).catch(function(){
+      inqSend.disabled=false; inqSend.textContent="直接寄送詢問";
+      inqStatus.className="inquiry-status error";
+      inqStatus.textContent="寄送失敗，請改用下方「複製詢問內容」貼到信件，或複製信箱自己寄。";
+    });
+  });
+  document.getElementById("inqCopy").addEventListener("click",function(){
+    copyText(inquiryText(),function(){inqStatus.textContent="✓ 已複製詢問內容，貼到信件寄到 chengpo2004@gmail.com 即可。";});
+  });
+})();
+</script>
+</body>
+</html>
